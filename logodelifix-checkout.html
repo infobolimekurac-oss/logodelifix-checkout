@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout - LogoDelifix</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .checkout-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .header {
+            background: #fff;
+            padding: 20px 0;
+            border-bottom: 1px solid #e5e5e5;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d5a8c;
+        }
+
+        .checkout-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #4a4a4a;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d1d1d1;
+            border-radius: 5px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #2d5a8c;
+        }
+
+        .card-input-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        .payment-logos {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            align-items: center;
+        }
+
+        .card-logo {
+            width: 50px;
+            height: 32px;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: #666;
+            background: #fff;
+        }
+
+        .visa { color: #1434CB; }
+        .mastercard { color: #EB001B; }
+        .amex { color: #006FCF; }
+        .discover { color: #FF6000; }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px;
+            background: #f0f8f0;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .security-badge::before {
+            content: "🔒";
+            font-size: 20px;
+        }
+
+        .order-summary {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .product-qty {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .product-price {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            font-size: 15px;
+        }
+
+        .summary-total {
+            font-size: 20px;
+            font-weight: 700;
+            padding-top: 15px;
+            border-top: 2px solid #333;
+            margin-top: 10px;
+        }
+
+        .compliance-section {
+            background: #fffbf0;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: 400;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .checkbox-group a {
+            color: #2d5a8c;
+            text-decoration: underline;
+            font-weight: 500;
+        }
+
+        .checkbox-group a:hover {
+            color: #1a3a5c;
+        }
+
+        .pay-button {
+            width: 100%;
+            padding: 16px;
+            background: #2d5a8c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+
+        .pay-button:hover {
+            background: #1a3a5c;
+        }
+
+        .pay-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .transaction-notice {
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        .required {
+            color: #e53935;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .card-input-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <div class="logo">LogoDelifix</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="checkout-wrapper">
+            <!-- Left Column - Checkout Form -->
+            <div>
+                <div class="checkout-section">
+                    <h2>Contact Information</h2>
+                    <div class="form-group">
+                        <label>Email <span class="required">*</span></label>
+                        <input type="email" placeholder="customer@example.com" required>
+                    </div>
+
+                    <h2 style="margin-top: 30px;">Billing Address</h2>
+                    <div class="form-group">
+                        <label>Full Name <span class="required">*</span></label>
+                        <input type="text" placeholder="John Smith" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address <span class="required">*</span></label>
+                        <input type="text" placeholder="123 Main Street" required>
+                    </div>
+                    <div class="form-group">
+                        <label>City <span class="required">*</span></label>
+                        <input type="text" placeholder="New York" required>
+                    </div>
+                    <div class="form-group">
+                        <label>State / Province <span class="required">*</span></label>
+                        <select required>
+                            <option value="">Select State</option>
+                            <option value="NY">New York</option>
+                            <option value="CA">California</option>
+                            <option value="TX">Texas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ZIP / Postal Code <span class="required">*</span></label>
+                        <input type="text" placeholder="10001" required>
+                    </div>
+                </div>
+
+                <div class="checkout-section" style="margin-top: 20px;">
+                    <h2>Payment Information</h2>
+                    
+                    <div class="security-badge">
+                        <span>Secure Checkout - All transactions are encrypted</span>
+                    </div>
+
+                    <div class="payment-logos">
+                        <div class="card-logo visa">VISA</div>
+                        <div class="card-logo mastercard">MC</div>
+                        <div class="card-logo amex">AMEX</div>
+                        <div class="card-logo discover">DISC</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Card Number <span class="required">*</span></label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cardholder Name <span class="required">*</span></label>
+                        <input type="text" placeholder="John Smith" required>
+                    </div>
+
+                    <div class="card-input-group">
+                        <div class="form-group">
+                            <label>Expiry Date <span class="required">*</span></label>
+                            <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CVV <span class="required">*</span></label>
+                            <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                        </div>
+                    </div>
+
+                    <div class="compliance-section">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="policy-agreement" required>
+                            <label for="policy-agreement">
+                                I agree to the <a href="https://logodelifix.online/policies/terms-of-service" target="_blank">Terms of Service</a>, 
+                                <a href="https://logodelifix.online/policies/privacy-policy" target="_blank">Privacy Policy</a>, and 
+                                <a href="https://logodelifix.online/policies/refund-policy" target="_blank">Refund Policy</a> <span class="required">*</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="pay-button" id="payButton" disabled>Complete Purchase - $24.90</button>
+
+                    <div class="transaction-notice">
+                        All transactions are secured and encrypted. Your card will be billed under the descriptor "LogoDelifix.com"<br>
+                        This is a one-time purchase only. No subscription or recurring charges will apply.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Order Summary -->
+            <div>
+                <div class="checkout-section">
+                    <h2>Order Summary</h2>
+                    <div class="order-summary">
+                        <div class="product-item">
+                            <div class="product-info">
+                                <div class="product-name">Professional Custom Logo Design</div>
+                                <div class="product-qty">Quantity: 1</div>
+                            </div>
+                            <div class="product-price">$24.90</div>
+                        </div>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>$24.90</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>FREE</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax</span>
+                        <span>$0.00</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span>$24.90</span>
+                    </div>
+                </div>
+
+                <div class="checkout-section" style="margin-top: 20px; background: #f0f8ff; border: 1px solid #2d5a8c;">
+                    <h2 style="font-size: 18px;">✓ 100% Secure Checkout</h2>
+                    <ul style="margin-left: 20px; margin-top: 10px; font-size: 14px; color: #666;">
+                        <li>SSL encrypted payment processing</li>
+                        <li>PCI DSS compliant gateway</li>
+                        <li>Your information is never stored</li>
+                        <li>100% satisfaction guarantee</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Card number formatting
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        // Expiry date formatting
+        document.getElementById('expiryDate').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // CVV numeric only
+        document.getElementById('cvv').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        // Enable/disable pay button based on checkbox
+        const checkbox = document.getElementById('policy-agreement');
+        const payButton = document.getElementById('payButton');
+
+        checkbox.addEventListener('change', function() {
+            payButton.disabled = !this.checked;
+        });
+
+        // Prevent actual form submission
+        payButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('This is a compliance demonstration page. No actual payment will be processed.');
+        });
+    </script>
+</body>
+</html>
